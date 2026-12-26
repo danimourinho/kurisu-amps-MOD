@@ -1,0 +1,176 @@
+<div class="mod-pedal kurisu{{{cns}}}">
+<div mod-role="drag-handle" class="mod-drag-handle"></div>
+<div class="ku-plate"></div>
+<div class="ku-cab mod-enumerated" style="left:24px;top:208px;width:220px;height:28px;line-height:28px" title="Cab IR: your WAV files from Speaker Cabinets IRs in the file manager" mod-role="input-parameter" mod-parameter-uri="urn:mod-cookbook:kurisu#cab_ir" mod-widget="custom-select-path"><span>CAB</span><b mod-role="input-parameter-value" mod-parameter-uri="urn:mod-cookbook:kurisu#cab_ir">Kurisu-cab.wav</b><u></u>
+<div class="ku-files mod-enumerated-list" style="bottom:30px">
+{{#effect.parameters}}{{#path}}{{#files}}<div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+{{/files}}{{/path}}{{/effect.parameters}}</div>
+</div>
+<div class="ku-credit ku-maker" style="left:437px;top:215px;width:212px;height:24px;line-height:24px"><svg class="ku-hlg" width="12" height="16" viewBox="68 42 413 550"><path d="M231 86L323 42V267.5L231 311.5ZM68 226L160 182V407.5L68 451.5ZM389 283L481 239V464.5L389 508.5ZM231 366L323 322V547.5L231 591.5Z"/></svg><span>Ported by <b>HLG Audio Labs</b></span></div>
+<div class="ku-push ku-gate" style="left:39px;top:257px;width:64px;height:105px" title="Gate On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="gate_on"></div>
+<div class="ku-push ku-channel" style="left:105px;top:257px;width:64px;height:105px" title="Channel" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="channel"></div>
+<div class="ku-pill" style="left:106px;top:368px;width:62px;height:14px"><b class="ku-for-lead">LEAD</b><b class="ku-for-clean">CLEAN</b></div>
+<div class="ku-label" style="left:214px;top:259px;width:120px;height:16px">GAIN</div>
+<div class="ku-knob ku-for-lead" style="left:233px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Gain" mod-role="input-control-port" mod-port-symbol="lead_gain"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:246px;top:363px;width:56px;height:18px" ku-value="lead_gain" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:233px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Gain" mod-role="input-control-port" mod-port-symbol="clean_gain"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:246px;top:363px;width:56px;height:18px" ku-value="clean_gain" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:308px;top:259px;width:120px;height:16px">LOW</div>
+<div class="ku-knob ku-for-lead" style="left:327px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Low" mod-role="input-control-port" mod-port-symbol="lead_low"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:340px;top:363px;width:56px;height:18px" ku-value="lead_low" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:327px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Low" mod-role="input-control-port" mod-port-symbol="clean_low"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:340px;top:363px;width:56px;height:18px" ku-value="clean_low" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:401px;top:259px;width:120px;height:16px">MID</div>
+<div class="ku-knob ku-for-lead" style="left:420px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Mid" mod-role="input-control-port" mod-port-symbol="lead_mid"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:433px;top:363px;width:56px;height:18px" ku-value="lead_mid" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:420px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Mid" mod-role="input-control-port" mod-port-symbol="clean_mid"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:433px;top:363px;width:56px;height:18px" ku-value="clean_mid" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:495px;top:259px;width:120px;height:16px">HIGH</div>
+<div class="ku-knob ku-for-lead" style="left:514px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead High" mod-role="input-control-port" mod-port-symbol="lead_high"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:527px;top:363px;width:56px;height:18px" ku-value="lead_high" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:514px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean High" mod-role="input-control-port" mod-port-symbol="clean_high"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:527px;top:363px;width:56px;height:18px" ku-value="clean_high" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:589px;top:259px;width:120px;height:16px">RESONANCE</div>
+<div class="ku-knob ku-for-lead" style="left:608px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Resonance" mod-role="input-control-port" mod-port-symbol="lead_resonance"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:621px;top:363px;width:56px;height:18px" ku-value="lead_resonance" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:608px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Resonance" mod-role="input-control-port" mod-port-symbol="clean_resonance"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:621px;top:363px;width:56px;height:18px" ku-value="clean_resonance" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:683px;top:259px;width:120px;height:16px">PRESENCE</div>
+<div class="ku-knob ku-for-lead" style="left:702px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Presence" mod-role="input-control-port" mod-port-symbol="lead_presence"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:715px;top:363px;width:56px;height:18px" ku-value="lead_presence" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob ku-for-clean" style="left:702px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Presence" mod-role="input-control-port" mod-port-symbol="clean_presence"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:715px;top:363px;width:56px;height:18px" ku-value="clean_presence" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-label" style="left:776px;top:259px;width:120px;height:16px">GATE</div>
+<div class="ku-knob ku-for-lead" style="left:795px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Lead Gate" mod-role="input-control-port" mod-port-symbol="lead_gate"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-lead" style="left:808px;top:363px;width:56px;height:18px" ku-value="lead_gate" ku-min="0" ku-max="100" ku-decimals="1" ku-unit="">50.0</div>
+<div class="ku-knob ku-for-clean" style="left:795px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Clean Gate" mod-role="input-control-port" mod-port-symbol="clean_gate"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-for-clean" style="left:808px;top:363px;width:56px;height:18px" ku-value="clean_gate" ku-min="0" ku-max="100" ku-decimals="1" ku-unit="">50.0</div>
+<div class="ku-label" style="left:870px;top:259px;width:120px;height:16px">MASTER</div>
+<div class="ku-knob " style="left:889px;top:279px;width:82px;height:82px;background-size:auto 82px" title="Master" mod-role="input-control-port" mod-port-symbol="master"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:902px;top:363px;width:56px;height:18px" ku-value="master" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-power" style="left:981px;top:257px;width:76px;height:105px" title="Power" mod-role="bypass"></div>
+<div class="ku-valves ku-cold"></div>
+<div class="ku-valves ku-hot"></div>
+<i mod-role="bypass-light"></i>
+<div class="ku-caption" style="left:14px;top:4px;width:120px;height:12px">CALIBRATION</div>
+<div class="ku-button ku-calibrate ku-wanted" style="left:14px;top:19px;width:92px;height:27px" title="Play hard for five seconds: sets this channel's input trim">Calibrate</div>
+<div class="ku-value ku-trim ku-for-lead" style="left:112px;top:19px;width:78px;height:27px" title="Lead Input Trim" ku-value="lead_trim" ku-min="-24" ku-max="24" ku-decimals="1" ku-unit=" dB">0.0 dB</div>
+<div class="ku-value ku-trim ku-for-clean" style="left:112px;top:19px;width:78px;height:27px" title="Clean Input Trim" ku-value="clean_trim" ku-min="-24" ku-max="24" ku-decimals="1" ku-unit=" dB">0.0 dB</div>
+<div class="ku-progress" style="left:14px;top:49px;width:176px;height:5px"><i></i></div>
+<div class="ku-meter" style="left:239px;top:9px;width:134px;height:40px" title="Input level; click to reset the peak"><span>INPUT</span><div class="ku-bar"><i class="ku-level"></i><i class="ku-peak"></i><i class="ku-target"></i></div><b>PEAK ---</b></div>
+<div class="ku-caption" style="left:420px;top:4px;width:160px;height:12px">OUTPUT MODE</div>
+<div class="ku-button ku-selected" style="left:420px;top:19px;width:72px;height:27px" ku-set="stereo" ku-to="0">MONO</div>
+<div class="ku-button" style="left:492px;top:19px;width:84px;height:27px" ku-set="stereo" ku-to="1">STEREO</div>
+<div class="ku-caption" style="left:602px;top:4px;width:160px;height:12px">DOUBLER</div>
+<div class="ku-button ku-stereo-only" style="left:602px;top:19px;width:62px;height:27px" title="Doubler On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="doubler_on"><span class="ku-if-on">ON</span><span class="ku-if-off">OFF</span></div>
+<div class="ku-knob ku-stereo-only" style="left:679px;top:20px;width:26px;height:26px;background-size:auto 26px" title="Doubler Time" mod-role="input-control-port" mod-port-symbol="doubler_time"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-93.6deg);transform:rotate(-93.6deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value ku-stereo-only" style="left:716px;top:21px;width:54px;height:22px" ku-value="doubler_time" ku-min="0" ku-max="40" ku-decimals="1" ku-unit=" ms">7.0 ms</div>
+<div class="ku-caption" style="left:802px;top:4px;width:90px;height:12px">CAB IR</div>
+<div class="ku-button" style="left:802px;top:19px;width:76px;height:27px" title="Cab IR" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="cab"><span class="ku-if-on">IR ON</span><span class="ku-if-off">IR OFF</span></div>
+<div class="ku-button ku-open-effects" style="left:896px;top:19px;width:100px;height:27px">EFFECTS</div>
+<div class="ku-button ku-open-about" style="left:1004px;top:19px;width:82px;height:27px">ABOUT</div>
+<div class="ku-overlay ku-effects">
+<div class="ku-title">PEDALS</div><div class="ku-button ku-close" style="left:996px;top:6px;width:88px;height:28px">CLOSE</div>
+<div class="ku-credit ku-printed" style="left:780px;top:0px;width:200px;height:40px;line-height:40px"><svg class="ku-hlg" width="14" height="18" viewBox="68 42 413 550"><path d="M231 86L323 42V267.5L231 311.5ZM68 226L160 182V407.5L68 451.5ZM389 283L481 239V464.5L389 508.5ZM231 366L323 322V547.5L231 591.5Z"/></svg><span>Ported by <b>HLG Audio Labs</b></span></div>
+<div class="ku-board">
+<div class="ku-pedal" style="left:8px;top:40px;width:170px;height:258px">
+<div class="ku-stomp" style="left:65px;top:204px;width:38px;height:38px" title="Boost On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="boost_on"></div>
+<div class="ku-lit" style="background-position:-8px -40px"></div>
+<div class="ku-light" style="left:74.7px;top:170.3px"></div>
+<div class="ku-knob " style="left:12px;top:22px;width:42px;height:42px;background-size:auto 42px" title="Boost Drive" mod-role="input-control-port" mod-port-symbol="boost_drive"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:10px;top:87px;width:46px;height:14px" ku-value="boost_drive" ku-min="-12" ku-max="12" ku-decimals="1" ku-unit="" ku-scaled="1">5.0</div>
+<div class="ku-knob " style="left:64px;top:22px;width:42px;height:42px;background-size:auto 42px" title="Boost Tone" mod-role="input-control-port" mod-port-symbol="boost_tone"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(0.0deg);transform:rotate(0.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:62px;top:87px;width:46px;height:14px" ku-value="boost_tone" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">5.0</div>
+<div class="ku-knob " style="left:116px;top:22px;width:42px;height:42px;background-size:auto 42px" title="Boost Level" mod-role="input-control-port" mod-port-symbol="boost_level"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(57.6deg);transform:rotate(57.6deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:114px;top:87px;width:46px;height:14px" ku-value="boost_level" ku-min="-12" ku-max="18" ku-decimals="1" ku-unit="" ku-scaled="1">7.0</div>
+</div>
+<div class="ku-pedal" style="left:210px;top:8px;width:209px;height:290px">
+<div class="ku-stomp" style="left:82px;top:222px;width:43px;height:43px" title="Comp On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="comp_on"></div>
+<div class="ku-lit" style="background-position:-210px -8px"></div>
+<div class="ku-light" style="left:94.1px;top:190.4px"></div>
+<div class="ku-knob " style="left:14px;top:42px;width:24px;height:24px;background-size:auto 24px" title="Comp Threshold" mod-role="input-control-port" mod-port-symbol="comp_threshold"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(14.4deg);transform:rotate(14.4deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:9px;top:90px;width:34px;height:14px" ku-value="comp_threshold" ku-min="-40" ku-max="0" ku-decimals="1" ku-unit="">-18.0</div>
+<div class="ku-knob " style="left:53px;top:42px;width:24px;height:24px;background-size:auto 24px" title="Comp Ratio" mod-role="input-control-port" mod-port-symbol="comp_ratio"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-113.7deg);transform:rotate(-113.7deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:48px;top:90px;width:34px;height:14px" ku-value="comp_ratio" ku-min="1" ku-max="20" ku-decimals="1" ku-unit="">3.0</div>
+<div class="ku-knob " style="left:91px;top:42px;width:24px;height:24px;background-size:auto 24px" title="Comp Attack" mod-role="input-control-port" mod-port-symbol="comp_attack"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(21.7deg);transform:rotate(21.7deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:86px;top:90px;width:34px;height:14px" ku-value="comp_attack" ku-min="0.1" ku-max="300" ku-decimals="1" ku-unit="" ku-log="1">10.0</div>
+<div class="ku-knob " style="left:130px;top:42px;width:24px;height:24px;background-size:auto 24px" title="Comp Release" mod-role="input-control-port" mod-port-symbol="comp_release"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(11.4deg);transform:rotate(11.4deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:125px;top:90px;width:34px;height:14px" ku-value="comp_release" ku-min="10" ku-max="1000" ku-decimals="0" ku-unit="" ku-log="1">120</div>
+<div class="ku-knob " style="left:169px;top:42px;width:24px;height:24px;background-size:auto 24px" title="Comp Level" mod-role="input-control-port" mod-port-symbol="comp_makeup"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-144.0deg);transform:rotate(-144.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:164px;top:90px;width:34px;height:14px" ku-value="comp_makeup" ku-min="0" ku-max="24" ku-decimals="1" ku-unit="">0.0</div>
+</div>
+<div class="ku-pedal" style="left:452px;top:45px;width:170px;height:253px">
+<div class="ku-stomp" style="left:65px;top:194px;width:38px;height:38px" title="Chorus On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="chorus_on"></div>
+<div class="ku-lit" style="background-position:-452px -45px"></div>
+<div class="ku-light" style="left:75.0px;top:160.8px"></div>
+<div class="ku-knob " style="left:12px;top:23px;width:42px;height:42px;background-size:auto 42px" title="Chorus Rate" mod-role="input-control-port" mod-port-symbol="chorus_rate"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-26.2deg);transform:rotate(-26.2deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:10px;top:84px;width:46px;height:14px" ku-value="chorus_rate" ku-min="0.1" ku-max="8" ku-decimals="2" ku-unit="" ku-log="1">0.60</div>
+<div class="ku-knob " style="left:64px;top:23px;width:42px;height:42px;background-size:auto 42px" title="Chorus Depth" mod-role="input-control-port" mod-port-symbol="chorus_depth"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-72.0deg);transform:rotate(-72.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:62px;top:84px;width:46px;height:14px" ku-value="chorus_depth" ku-min="0" ku-max="1" ku-decimals="2" ku-unit="">0.25</div>
+<div class="ku-knob " style="left:116px;top:23px;width:42px;height:42px;background-size:auto 42px" title="Chorus Mix" mod-role="input-control-port" mod-port-symbol="chorus_mix"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-57.6deg);transform:rotate(-57.6deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:114px;top:84px;width:46px;height:14px" ku-value="chorus_mix" ku-min="0" ku-max="1" ku-decimals="2" ku-unit="">0.30</div>
+</div>
+<div class="ku-pedal" style="left:635px;top:8px;width:198px;height:290px">
+<div class="ku-stomp" style="left:73px;top:217px;width:52px;height:52px" title="Delay On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="delay_on"></div>
+<div class="ku-lit" style="background-position:-635px -8px"></div>
+<div class="ku-light" style="left:88.8px;top:181.1px"></div>
+<div class="ku-knob " style="left:20px;top:36px;width:38px;height:38px;background-size:auto 38px" title="Delay Time" mod-role="input-control-port" mod-port-symbol="delay_time"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-90.1deg);transform:rotate(-90.1deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:16px;top:97px;width:46px;height:14px" ku-value="delay_time" ku-min="1" ku-max="2000" ku-decimals="0" ku-unit="">375</div>
+<div class="ku-knob " style="left:85px;top:36px;width:38px;height:38px;background-size:auto 38px" title="Delay Feedback" mod-role="input-control-port" mod-port-symbol="delay_feedback"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-48.0deg);transform:rotate(-48.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:81px;top:97px;width:46px;height:14px" ku-value="delay_feedback" ku-min="0" ku-max="0.9" ku-decimals="2" ku-unit="">0.30</div>
+<div class="ku-knob " style="left:144px;top:36px;width:38px;height:38px;background-size:auto 38px" title="Delay Mix" mod-role="input-control-port" mod-port-symbol="delay_mix"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-72.0deg);transform:rotate(-72.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:140px;top:97px;width:46px;height:14px" ku-value="delay_mix" ku-min="0" ku-max="1" ku-decimals="2" ku-unit="">0.25</div>
+<div class="ku-button ku-tap" style="left:1px;top:162px;width:52px;height:24px" title="Tap tempo">TAP</div>
+<div class="ku-check" style="left:59px;top:162px;width:64px;height:24px" title="Delay Sync" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="delay_sync"><i></i>SYNC</div>
+<div class="ku-select" style="left:127px;top:162px;width:66px;height:24px" title="Delay Division"><span>1/4</span><i></i></div>
+<div class="ku-list" style="left:127px;top:50px;width:66px;height:112px"><div ku-set="delay_division" ku-to="0" class="ku-selected">1/4</div><div ku-set="delay_division" ku-to="1">1/8</div><div ku-set="delay_division" ku-to="2">1/8.</div><div ku-set="delay_division" ku-to="3">1/16</div><div ku-set="delay_division" ku-to="4">1/2</div></div>
+<div class="ku-synced" style="left:0px;top:203px;width:198px;height:14px">Synced to the pedalboard tempo</div>
+</div>
+<div class="ku-pedal" style="left:847px;top:8px;width:211px;height:290px">
+<div class="ku-stomp" style="left:80px;top:219px;width:48px;height:48px" title="Reverb On" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="reverb_on"></div>
+<div class="ku-lit" style="background-position:-847px -8px"></div>
+<div class="ku-light" style="left:94.4px;top:181.7px"></div>
+<div class="ku-knob " style="left:10px;top:29px;width:46px;height:46px;background-size:auto 46px" title="Reverb Level" mod-role="input-control-port" mod-port-symbol="reverb_level"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-43.2deg);transform:rotate(-43.2deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:10px;top:97px;width:46px;height:14px" ku-value="reverb_level" ku-min="0" ku-max="100" ku-decimals="1" ku-unit="">35.0</div>
+<div class="ku-knob " style="left:59px;top:29px;width:46px;height:46px;background-size:auto 46px" title="Reverb Decay" mod-role="input-control-port" mod-port-symbol="reverb_decay"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(144.0deg);transform:rotate(144.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:59px;top:97px;width:46px;height:14px" ku-value="reverb_decay" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">10.0</div>
+<div class="ku-knob " style="left:107px;top:29px;width:46px;height:46px;background-size:auto 46px" title="Reverb Tone" mod-role="input-control-port" mod-port-symbol="reverb_tone"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(144.0deg);transform:rotate(144.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:107px;top:97px;width:46px;height:14px" ku-value="reverb_tone" ku-min="0" ku-max="10" ku-decimals="1" ku-unit="">10.0</div>
+<div class="ku-knob " style="left:156px;top:29px;width:46px;height:46px;background-size:auto 46px" title="Reverb Pre-delay" mod-role="input-control-port" mod-port-symbol="reverb_predelay"><i class="ku-body"></i><i class="ku-fin" style="-webkit-transform:rotate(-144.0deg);transform:rotate(-144.0deg)"></i><i class="ku-hub"></i></div>
+<div class="ku-value " style="left:156px;top:97px;width:46px;height:14px" ku-value="reverb_predelay" ku-min="0" ku-max="100" ku-decimals="0" ku-unit="">0</div>
+</div>
+</div>
+</div>
+<div class="ku-overlay ku-about">
+<div class="ku-title">ABOUT</div><div class="ku-button ku-close" style="left:996px;top:6px;width:88px;height:28px">CLOSE</div>
+<div class="ku-wordmark">KURISU</div>
+<div class="ku-small ku-bold" style="left:37px;top:112px;width:400px;height:18px">Version 1.4.1 for MOD</div>
+<div class="ku-story" style="left:37px;top:136px;width:660px;height:20px">Built by Chris Hale, from captures of his own amps.</div>
+<div class="ku-small" style="left:37px;top:158px;width:660px;height:18px">Modified port of github.com/retr0type/kurisu-amps, GPL-3.0. Captures made with Neural Amp Modeler.</div>
+<div class="ku-heading" style="left:475px;top:200px;width:250px;height:12px">PORTED TO MOD BY</div>
+<div class="ku-porter" style="left:475px;top:218px;width:250px;height:46px"><svg class="ku-hlg" width="33" height="44" viewBox="68 42 413 550"><path d="M231 86L323 42V267.5L231 311.5ZM68 226L160 182V407.5L68 451.5ZM389 283L481 239V464.5L389 508.5ZM231 366L323 322V547.5L231 591.5Z"/></svg><b>HLG Audio Labs</b></div>
+<div class="ku-heading" style="left:32px;top:200px;width:400px;height:12px">MADE LIGHT FOR MOD</div>
+<div class="ku-small" style="left:37px;top:220px;width:660px;height:18px">Small amp networks, a shorter cab response and its own reverb, to fit the unit's processor.</div>
+<div class="ku-heading" style="left:32px;top:266px;width:400px;height:12px">SKIN</div>
+<div class="ku-skin ku-selected" style="left:32px;top:284px;width:137px;height:62px" ku-set="skin" ku-to="0"><div class="ku-thumb ku-thumb-0"></div>Stealth Blackout</div>
+<div class="ku-skin" style="left:177px;top:284px;width:137px;height:62px" ku-set="skin" ku-to="1"><div class="ku-thumb ku-thumb-1"></div>Seigaiha Indigo</div>
+<div class="ku-skin" style="left:322px;top:284px;width:137px;height:62px" ku-set="skin" ku-to="2"><div class="ku-thumb ku-thumb-2"></div>Classic</div>
+<a class="ku-kofi" style="left:475px;top:298px;width:250px;height:30px" href="https://ko-fi.com/kurisuamps" target="_blank">Support Kurisu on Ko-fi</a>
+<div class="ku-kuri"></div>
+<div class="ku-nameplate" style="left:918px;top:328px;width:110px;height:14px">&#12463;&#12522; &middot; KURI</div>
+</div>
+<div class="mod-pedal-input">
+    {{#effect.ports.audio.input}}
+    <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+        <div class="mod-pedal-input-image"></div>
+    </div>
+    {{/effect.ports.audio.input}}
+</div>
+<div class="mod-pedal-output">
+    {{#effect.ports.audio.output}}
+    <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+        <div class="mod-pedal-output-image"></div>
+    </div>
+    {{/effect.ports.audio.output}}
+</div>
+</div>

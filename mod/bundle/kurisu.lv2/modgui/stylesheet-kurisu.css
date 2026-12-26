@@ -1,0 +1,161 @@
+/* Written by tools/make_face.py. Layout and colours from the original Kurisu 1.4.1. */
+.kurisu{{{cns}}} { position: absolute; width: 1100px; height: 410px; background: #171410; border-radius: 6px; color: #f5f0e8;
+  -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+.kurisu{{{cns}}}, .kurisu{{{cns}}} div, .kurisu{{{cns}}} span, .kurisu{{{cns}}} b, .kurisu{{{cns}}} a, .kurisu{{{cns}}} input { font-family: "Liberation Sans", Helvetica, Arial, sans-serif !important; }
+.kurisu{{{cns}}}:before { content: ""; position: absolute; left: 10px; right: 10px; height: 1px; top: 57px; background: rgba(208,96,63,.55); }
+.kurisu{{{cns}}} i { font-style: normal; display: block; }
+
+.kurisu{{{cns}}} .ku-plate { position: absolute; left: 14px; top: 65px; width: 1072px; height: 327px; background: url(/resources/plate-0.jpg{{{ns}}}) 0 0 / 1072px 327px no-repeat; }
+.kurisu{{{cns}}}.ku-skin-1 .ku-plate { background-image: url(/resources/plate-1.jpg{{{ns}}}); }
+.kurisu{{{cns}}}.ku-skin-2 .ku-plate { background-image: url(/resources/plate-2.jpg{{{ns}}}); }
+
+/* text */
+.kurisu{{{cns}}} .ku-caption, .kurisu{{{cns}}} .ku-heading { position: absolute; font-size: 8px; line-height: 12px; font-weight: bold; color: #a68f76; padding-left: 5px; }
+.kurisu{{{cns}}} .ku-heading { font-size: 9px; padding-left: 0; }
+.kurisu{{{cns}}} .ku-label { position: absolute; font-size: 12px; line-height: 16px; font-weight: bold; text-align: center; }
+
+/* the porter's credit: a maker's plate in the badge's metal on the amp, printed in the title bar over the pedals */
+.kurisu{{{cns}}} .ku-credit { position: absolute; font-size: 11px; text-align: center; white-space: nowrap; }
+.kurisu{{{cns}}} .ku-hlg { display: inline-block; margin-right: 8px; vertical-align: middle; fill: currentColor; }
+.kurisu{{{cns}}} .ku-maker { box-sizing: border-box; border-radius: 4px; border: 1px solid #0b0a09; color: #b9b5ae; text-shadow: 0 -1px 0 #000;
+  background: #2b2a29 linear-gradient(#3b3a38, #242322 55%, #1b1a19); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.07), 0 2px 6px rgba(0,0,0,.8); }
+.kurisu{{{cns}}}.ku-skin-1 .ku-maker, .kurisu{{{cns}}}.ku-skin-2 .ku-maker { border-color: #1c0f06; color: #e9c48c; text-shadow: 0 -1px 0 #1c0f06;
+  background: #57351c linear-gradient(#7d5230, #55331b 55%, #3d2412); box-shadow: inset 0 1px 0 rgba(255,214,160,.4), inset 0 0 0 1px rgba(255,190,120,.14), 0 2px 6px rgba(0,0,0,.8); }
+.kurisu{{{cns}}} .ku-maker .ku-hlg { margin-top: -3px; }
+.kurisu{{{cns}}} .ku-maker:before, .kurisu{{{cns}}} .ku-maker:after { content: ""; position: absolute; top: 9px; width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,.65); box-shadow: 0 1px 0 rgba(255,255,255,.25); }
+.kurisu{{{cns}}} .ku-maker:before { left: 7px; }
+.kurisu{{{cns}}} .ku-maker:after { right: 7px; }
+.kurisu{{{cns}}} .ku-printed { color: #a68f76; text-align: right; }
+.kurisu{{{cns}}} .ku-porter { position: absolute; font-size: 20px; line-height: 46px; white-space: nowrap; }
+.kurisu{{{cns}}} .ku-porter .ku-hlg { margin-right: 14px; margin-top: -4px; }
+
+/* the valves glow with POWER, and a little more as you play; only the browser draws this.
+   .on on the POWER switch means bypassed */
+.kurisu{{{cns}}} .ku-valves { position: absolute; left: 234px; top: 75px; width: 616px; height: 150px; opacity: 0; pointer-events: none; will-change: opacity;
+  background: radial-gradient(ellipse 34px 56px at 57px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 154px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 450px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 535px 78px, rgba(255,80,10,.22), transparent) 0 0 / 616px 150px no-repeat, url(/resources/plate-0.jpg{{{ns}}}) -220px -10px / 1072px 327px no-repeat; -webkit-transition: opacity .9s; transition: opacity .9s;
+  -webkit-mask-image: radial-gradient(ellipse 52px 72px at 57px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 154px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 450px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 535px 78px, #000 45%, transparent); mask-image: radial-gradient(ellipse 52px 72px at 57px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 154px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 450px 78px, #000 45%, transparent), radial-gradient(ellipse 52px 72px at 535px 78px, #000 45%, transparent); }
+.kurisu{{{cns}}}.ku-skin-1 .ku-valves { background-image: radial-gradient(ellipse 34px 56px at 57px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 154px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 450px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 535px 78px, rgba(255,80,10,.22), transparent), url(/resources/plate-1.jpg{{{ns}}}); }
+.kurisu{{{cns}}}.ku-skin-2 .ku-valves { background-image: radial-gradient(ellipse 34px 56px at 57px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 154px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 450px 78px, rgba(255,80,10,.22), transparent), radial-gradient(ellipse 34px 56px at 535px 78px, rgba(255,80,10,.22), transparent), url(/resources/plate-2.jpg{{{ns}}}); }
+.kurisu{{{cns}}} .ku-cold { -webkit-mask-image: radial-gradient(ellipse 64px 74px at 57px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 154px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 450px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 535px 78px, #000 60%, transparent); mask-image: radial-gradient(ellipse 64px 74px at 57px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 154px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 450px 78px, #000 60%, transparent), radial-gradient(ellipse 64px 74px at 535px 78px, #000 60%, transparent); -webkit-filter: brightness(.35) saturate(.25); filter: brightness(.35) saturate(.25); }
+.kurisu{{{cns}}} .ku-hot { opacity: .6; -webkit-filter: brightness(2.1) saturate(1.25); filter: brightness(2.1) saturate(1.25); }
+.kurisu{{{cns}}} .ku-power.on ~ .ku-cold { opacity: 1; }
+.kurisu{{{cns}}}.ku-loud-1 .ku-hot { opacity: .8; -webkit-transition-duration: .15s; transition-duration: .15s; }
+.kurisu{{{cns}}}.ku-loud-2 .ku-hot { opacity: 1; -webkit-transition-duration: .15s; transition-duration: .15s; }
+.kurisu{{{cns}}} .ku-power.on ~ .ku-hot { opacity: 0; }
+
+/* the cab file picker */
+.kurisu{{{cns}}} .ku-cab { position: absolute; z-index: 22; background: rgba(13,10,7,.8); border: 1px solid rgba(166,143,118,.35); border-radius: 3px; font-size: 12px; cursor: pointer; }
+.kurisu{{{cns}}} .ku-cab span { position: absolute; left: 10px; top: 0; color: #a68f76; font-size: 9px; font-weight: bold; }
+.kurisu{{{cns}}} .ku-cab b { position: absolute; left: 40px; right: 24px; top: 0; height: 100%; overflow: hidden; font-weight: normal; text-overflow: ellipsis; white-space: nowrap; }
+.kurisu{{{cns}}} .ku-cab u { position: absolute; right: 9px; top: 13px; border: 4px solid transparent; border-top: 5px solid #f5f0e8; }
+.kurisu{{{cns}}} .ku-files { display: none; position: absolute; left: -1px; width: 290px; max-height: 138px; overflow-x: hidden; overflow-y: auto; background: #171410; border: 1px solid rgba(166,143,118,.5); border-radius: 3px; }
+.kurisu{{{cns}}} .ku-files > div { box-sizing: border-box; height: 23px; padding: 0 8px; overflow: hidden; font-size: 12px; line-height: 23px; text-overflow: ellipsis; white-space: nowrap; }
+.kurisu{{{cns}}} .ku-files > div:hover { background: #3a322c; }
+.kurisu{{{cns}}} .ku-files > div.selected { background: #3d4a66; }
+.kurisu{{{cns}}} .ku-files > div.mod-hidden { display: none; }
+.kurisu{{{cns}}} .ku-files i { display: inline-block; margin-right: 6px; }
+.kurisu{{{cns}}} .ku-pill { position: absolute; background: #0d0a07; font-size: 9px; line-height: 14px; text-align: center; }
+
+/* buttons */
+.kurisu{{{cns}}} .ku-button { position: absolute; z-index: 21; background: #241c15; border: 1px solid rgba(166,143,118,.35); border-radius: 4px; font-size: 14px; line-height: 25px;
+  text-align: center; cursor: pointer; }
+.kurisu{{{cns}}} .ku-button:hover { background: #2f2721; }
+.kurisu{{{cns}}} .ku-button.on, .kurisu{{{cns}}} .ku-button.ku-selected { background: #3d4a63; }
+.kurisu{{{cns}}} .ku-if-on, .kurisu{{{cns}}} .on > .ku-if-off { display: none; }
+.kurisu{{{cns}}} .on > .ku-if-on { display: inline; }
+.kurisu{{{cns}}} .ku-calibrate.ku-wanted { border: 2px solid #d0603f; line-height: 23px; }
+.kurisu{{{cns}}} .ku-stereo-only { opacity: .5; }
+.kurisu{{{cns}}}.ku-stereo .ku-stereo-only { opacity: 1; }
+
+/* knobs: an invisible film strip takes the drag, the fin turns between body and hub */
+.kurisu{{{cns}}} .ku-knob { position: absolute; z-index: 21; cursor: pointer; background-image: url(/resources/film.png{{{ns}}}); background-repeat: no-repeat; }
+.kurisu{{{cns}}} .ku-knob i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; background-size: 100% 100%; }
+.kurisu{{{cns}}} .ku-body { background-image: url(/resources/knob-body.png{{{ns}}}); }
+.kurisu{{{cns}}} .ku-fin { background-image: url(/resources/knob-fin.png{{{ns}}}); }
+.kurisu{{{cns}}} .ku-hub { background-image: url(/resources/knob-hub.png{{{ns}}}); }
+.kurisu{{{cns}}} .ku-value { position: absolute; z-index: 22; background: #241c15; border: 1px solid rgba(166,143,118,.5); font-size: 13px; line-height: 16px; text-align: center; cursor: text; white-space: nowrap; }
+.kurisu{{{cns}}} .ku-value input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 1px solid #d0603f; box-shadow: none;
+  background: #0d0a07; color: #f5f0e8; font-size: inherit; line-height: inherit; text-align: center; }
+.kurisu{{{cns}}} .ku-trim { font-size: 10.5px; font-weight: bold; line-height: 25px; }
+.kurisu{{{cns}}} .ku-value.ku-stereo-only { font-size: 13px; line-height: 20px; }
+
+/* each channel has its own knobs; the CHANNEL switch shows one set */
+.kurisu{{{cns}}} .ku-channel.on ~ .ku-for-lead, .kurisu{{{cns}}} .ku-channel.on ~ .ku-pill .ku-for-lead,
+.kurisu{{{cns}}} .ku-channel.off ~ .ku-for-clean, .kurisu{{{cns}}} .ku-channel.off ~ .ku-pill .ku-for-clean { visibility: hidden; }
+.kurisu{{{cns}}} .ku-pill b { position: absolute; left: 0; right: 0; }
+
+/* switches */
+.kurisu{{{cns}}} .ku-push { position: absolute; z-index: 21; cursor: pointer; background: url(/resources/buttons.png{{{ns}}}) 0 0 / 256px 105px no-repeat; }
+.kurisu{{{cns}}} .ku-gate.on { background-position: -64px 0; }
+.kurisu{{{cns}}} .ku-channel { background-position: -128px 0; }
+.kurisu{{{cns}}} .ku-channel.on { background-position: -192px 0; }
+.kurisu{{{cns}}} .ku-power { position: absolute; z-index: 21; cursor: pointer; background: url(/resources/power.png{{{ns}}}) -76px 0 / 152px 105px no-repeat; }
+.kurisu{{{cns}}} .ku-power.on { background-position: 0 0; }
+
+/* input meter */
+.kurisu{{{cns}}} .ku-meter { position: absolute; z-index: 21; cursor: pointer; font-size: 8px; font-weight: bold; }
+.kurisu{{{cns}}} .ku-meter span { position: absolute; left: 0; top: 4px; line-height: 11px; }
+.kurisu{{{cns}}} .ku-bar { position: absolute; left: 40px; top: 4px; width: 92px; height: 11px; background: #241c15; border: 1px solid rgba(166,143,118,.35); border-radius: 2px; }
+.kurisu{{{cns}}} .ku-bar i { position: absolute; }
+.kurisu{{{cns}}} .ku-level { left: 0; top: 0; width: 0; height: 9px; background: #5a6c8f; -webkit-transition: width .1s linear; transition: width .1s linear; }
+.kurisu{{{cns}}} .ku-peak { display: none !important; top: -3px; width: 2px; height: 15px; background: #f5f0e8; }
+.kurisu{{{cns}}} .ku-held .ku-peak { display: block !important; }
+.kurisu{{{cns}}} .ku-target { left: 75px; top: -4px; width: 2px; height: 17px; background: #d0603f; }
+.kurisu{{{cns}}} .ku-meter b { position: absolute; left: 20px; right: -18px; top: 27px; font-size: 10px; line-height: 12px; text-align: center; }
+.kurisu{{{cns}}} .ku-good b { color: #54b260; }
+.kurisu{{{cns}}} .ku-clip b { color: #ff2015; }
+.kurisu{{{cns}}} .ku-clip .ku-level, .kurisu{{{cns}}} .ku-clip .ku-peak { background: #ff2015; }
+.kurisu{{{cns}}} .ku-progress { position: absolute; background: #241c15; visibility: hidden; }
+.kurisu{{{cns}}} .ku-progress i { width: 0; height: 5px; background: #d0603f; }
+.kurisu{{{cns}}}.ku-calibrating .ku-progress { visibility: visible; }
+
+/* overlays (hidden with visibility, so mod-ui can still measure the knobs in them) */
+.kurisu{{{cns}}} .ku-overlay { position: absolute; z-index: 25; left: 0; top: 58px; width: 1100px; height: 352px; background: #171410; border-radius: 0 0 6px 6px; visibility: hidden; opacity: 0;
+  -webkit-transition: opacity .15s; transition: opacity .15s; }
+.kurisu{{{cns}}}.ku-show-effects .ku-effects, .kurisu{{{cns}}}.ku-show-about .ku-about { visibility: visible; opacity: 1; }
+.kurisu{{{cns}}}.ku-show-effects .ku-open-effects, .kurisu{{{cns}}}.ku-show-about .ku-open-about { background: #3a322c; }
+.kurisu{{{cns}}} .ku-title { position: absolute; left: 0; top: 0; width: 1100px; height: 40px; padding-left: 16px; background: #241c15; color: #d0603f; font-size: 13px; font-weight: bold; line-height: 40px; }
+.kurisu{{{cns}}} .ku-board { position: absolute; left: 8px; top: 46px; width: 1084px; height: 298px; border-radius: 8px; background: #0d0a07 url(/resources/board-off.jpg{{{ns}}}) 0 0 / 1084px 298px no-repeat; }
+.kurisu{{{cns}}} .ku-board:after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 1px solid rgba(166,143,118,.25); border-radius: 8px; pointer-events: none; }
+.kurisu{{{cns}}} .ku-pedal { position: absolute; }
+.kurisu{{{cns}}} .ku-lit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 9px; opacity: 0; pointer-events: none; will-change: opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  -webkit-transition: opacity .08s; transition: opacity .08s; background: url(/resources/board-on.jpg{{{ns}}}) 0 0 / 1084px 298px no-repeat; }
+.kurisu{{{cns}}} .ku-light { position: absolute; width: 20px; height: 20px; opacity: 0; pointer-events: none; background: url(/resources/light.png{{{ns}}}) 0 0 / 20px 20px no-repeat; }
+.kurisu{{{cns}}} .ku-stomp { position: absolute; z-index: 21; cursor: pointer; border-radius: 50%; }
+.kurisu{{{cns}}} .ku-stomp.on ~ .ku-lit, .kurisu{{{cns}}} .ku-stomp.on ~ .ku-light { opacity: 1; }
+.kurisu{{{cns}}} .ku-stomp.off ~ .ku-knob, .kurisu{{{cns}}} .ku-stomp.off ~ .ku-value { opacity: .55; }
+.kurisu{{{cns}}} .ku-pedal .ku-value { font-size: 12px; line-height: 12px; background: rgba(36,28,21,.85); }
+
+/* delay extras */
+.kurisu{{{cns}}} .ku-tap { font-size: 12px; line-height: 22px; }
+.kurisu{{{cns}}} .ku-check { position: absolute; z-index: 21; padding-left: 21px; font-size: 11px; line-height: 24px; cursor: pointer; }
+.kurisu{{{cns}}} .ku-check i { position: absolute; left: 0; top: 4px; width: 15px; height: 15px; background: #241c15; border: 1px solid rgba(166,143,118,.5); border-radius: 3px; }
+.kurisu{{{cns}}} .ku-check.on i:after { content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 10px; border: solid #d0603f; border-width: 0 2px 2px 0; -webkit-transform: rotate(40deg); transform: rotate(40deg); }
+.kurisu{{{cns}}} .ku-check.on ~ .ku-tap, .kurisu{{{cns}}} .ku-synced { opacity: .4; }
+.kurisu{{{cns}}} .ku-select { position: absolute; z-index: 21; padding-left: 6px; background: #0d0a07; border: 1px solid rgba(166,143,118,.4); border-radius: 4px; font-size: 13px; line-height: 22px; cursor: pointer; }
+.kurisu{{{cns}}} .ku-select i { position: absolute; right: 9px; top: 9px; border: solid transparent; border-width: 5px 4.5px 0; border-top-color: #f5f0e8; }
+.kurisu{{{cns}}} .ku-list { position: absolute; z-index: 23; background: #241c15; border: 1px solid rgba(166,143,118,.5); visibility: hidden; }
+.kurisu{{{cns}}} .ku-list.ku-open { visibility: inherit; }
+.kurisu{{{cns}}} .ku-list div { height: 22px; padding-left: 8px; font-size: 13px; line-height: 22px; cursor: pointer; }
+.kurisu{{{cns}}} .ku-list div:hover { background: #33271b; }
+.kurisu{{{cns}}} .ku-list div.ku-selected { color: #d0603f; }
+.kurisu{{{cns}}} .ku-synced { position: absolute; font-size: 9.5px; line-height: 14px; color: #a68f76; text-align: center; visibility: hidden; }
+.kurisu{{{cns}}} .ku-check.on ~ .ku-synced { visibility: inherit; opacity: 1; }
+
+/* about */
+.kurisu{{{cns}}} .ku-wordmark { position: absolute; left: 32px; top: 48px; height: 60px; border-bottom: 2px solid #d0603f; font-size: 40px; font-weight: bold; line-height: 54px; }
+.kurisu{{{cns}}} .ku-story { position: absolute; font-size: 12.5px; line-height: 20px; }
+.kurisu{{{cns}}} .ku-small { position: absolute; font-size: 10.5px; line-height: 18px; color: #a68f76; }
+.kurisu{{{cns}}} .ku-bold { font-weight: bold; }
+.kurisu{{{cns}}} .ku-skin { position: absolute; z-index: 21; padding-top: 47px; font-size: 9.5px; line-height: 14px; text-align: center; cursor: pointer; }
+.kurisu{{{cns}}} .ku-skin.ku-selected { color: #d0603f; }
+.kurisu{{{cns}}} .ku-thumb { position: absolute; left: 0; top: 0; width: 137px; height: 46px; border: 1px solid rgba(166,143,118,.55); background: url(/resources/plate-0.jpg{{{ns}}}) 0 0 / 100% 100% no-repeat; }
+.kurisu{{{cns}}} .ku-thumb-1 { background-image: url(/resources/plate-1.jpg{{{ns}}}); }
+.kurisu{{{cns}}} .ku-thumb-2 { background-image: url(/resources/plate-2.jpg{{{ns}}}); }
+.kurisu{{{cns}}} .ku-skin.ku-selected .ku-thumb { border: 2px solid #d0603f; }
+.kurisu{{{cns}}} .ku-kofi { position: absolute; z-index: 21; background: #d0603f; border-radius: 4px; color: #f5f0e8; font-size: 13px; line-height: 30px; text-align: center; text-decoration: none; }
+.kurisu{{{cns}}} .ku-kuri { position: absolute; left: 861px; top: 104px; width: 225px; height: 220px; background: url(/resources/kuri.png{{{ns}}}) 0 0 / 225px 220px no-repeat; }
+.kurisu{{{cns}}} .ku-nameplate { position: absolute; background: #0d0a07; font-size: 9.5px; font-weight: bold; line-height: 14px; text-align: center; }
+
+.kurisu{{{cns}}} .mod-pedal-input { top: 130px; }
+.kurisu{{{cns}}} .mod-pedal-output { top: 130px; }

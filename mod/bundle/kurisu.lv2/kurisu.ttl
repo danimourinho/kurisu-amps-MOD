@@ -1,0 +1,633 @@
+@prefix atom:   <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+@prefix patch:  <http://lv2plug.in/ns/ext/patch#> .
+@prefix pg:     <http://lv2plug.in/ns/ext/port-groups#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rsz:    <http://lv2plug.in/ns/ext/resize-port#> .
+@prefix state:  <http://lv2plug.in/ns/ext/state#> .
+@prefix time:   <http://lv2plug.in/ns/ext/time#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix work:   <http://lv2plug.in/ns/ext/worker#> .
+
+<urn:mod-cookbook:kurisu#portGroup_amp>
+    a pg:InputGroup ;
+    lv2:index 0 ;
+    lv2:name "Amp" ;
+    lv2:symbol "amp" .
+
+<urn:mod-cookbook:kurisu#portGroup_lead>
+    a pg:InputGroup ;
+    lv2:index 1 ;
+    lv2:name "Lead channel" ;
+    lv2:symbol "lead" .
+
+<urn:mod-cookbook:kurisu#portGroup_clean>
+    a pg:InputGroup ;
+    lv2:index 2 ;
+    lv2:name "Clean channel" ;
+    lv2:symbol "clean" .
+
+<urn:mod-cookbook:kurisu#portGroup_boost>
+    a pg:InputGroup ;
+    lv2:index 3 ;
+    lv2:name "Boost" ;
+    lv2:symbol "boost" .
+
+<urn:mod-cookbook:kurisu#portGroup_comp>
+    a pg:InputGroup ;
+    lv2:index 4 ;
+    lv2:name "Comp" ;
+    lv2:symbol "comp" .
+
+<urn:mod-cookbook:kurisu#portGroup_chorus>
+    a pg:InputGroup ;
+    lv2:index 5 ;
+    lv2:name "Chorus" ;
+    lv2:symbol "chorus" .
+
+<urn:mod-cookbook:kurisu#portGroup_delay>
+    a pg:InputGroup ;
+    lv2:index 6 ;
+    lv2:name "Delay" ;
+    lv2:symbol "delay" .
+
+<urn:mod-cookbook:kurisu#portGroup_reverb>
+    a pg:InputGroup ;
+    lv2:index 7 ;
+    lv2:name "Reverb" ;
+    lv2:symbol "reverb" .
+
+<urn:mod-cookbook:kurisu#portGroup_output>
+    a pg:InputGroup ;
+    lv2:index 8 ;
+    lv2:name "Output" ;
+    lv2:symbol "output" .
+
+<urn:mod-cookbook:kurisu#portGroup_setup>
+    a pg:InputGroup ;
+    lv2:index 9 ;
+    lv2:name "Setup" ;
+    lv2:symbol "setup" .
+
+<urn:mod-cookbook:kurisu#cab_ir>
+    a lv2:Parameter ;
+    rdfs:label "Cab IR" ;
+    rdfs:comment "A WAV file to use instead of the built-in cab" ;
+    rdfs:range atom:Path ;
+    mod:fileTypes "cabsim" .
+
+<urn:mod-cookbook:kurisu>
+    a lv2:Plugin , lv2:SimulatorPlugin ;
+    doap:name "Kurisu" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only.html> ;
+    doap:maintainer [ foaf:name "Kurisu Amps" ; foaf:homepage <https://github.com/retr0type/kurisu-amps> ] ;
+    rdfs:comment """Two-channel tube amp with five pedals: Boost, Comp, Chorus, Delay and Reverb.
+
+Lead is a capture of a Peavey 6505+, Clean a capture of a Mesa Boogie Mark V, both from Chris Hale's own amps. Each channel keeps its own knobs. Press Calibrate on the panel once per channel and play hard for five seconds, so the amp hears the level it was captured at.
+
+Made light for the MOD's processor: it runs the small network of each capture, a shortened cab response and an algorithmic reverb, so it sounds close to the original but not identical.
+
+The built-in cab is part of the sound. To use another one, copy a WAV file to Speaker Cabinets IRs in MOD's file manager and pick it at the bottom left of the panel. Or turn Cab IR off and put a cabinet plugin after this one.
+
+Ported by HLG Audio Labs from Kurisu 1.4.1 by Chris Hale, GPL-3.0. This is a modified version, not the original.""" ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 4 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options> ,
+                        <http://lv2plug.in/ns/ext/urid#map> , work:schedule ;
+    lv2:extensionData <http://lv2plug.in/ns/ext/options#interface> , state:interface , work:interface ;
+    patch:writable <urn:mod-cookbook:kurisu#cab_ir> ;
+    state:state [ <urn:mod-cookbook:kurisu#cab_ir> <resources/Kurisu-cab.wav> ] ;
+    lv2:port [
+        a lv2:InputPort , lv2:AudioPort ;
+        lv2:index 0 ;
+        lv2:symbol "in" ;
+        lv2:name "In"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 1 ;
+        lv2:symbol "out_l" ;
+        lv2:name "Out L"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 2 ;
+        lv2:symbol "out_r" ;
+        lv2:name "Out R"
+    ] , [
+        a lv2:InputPort , atom:AtomPort ;
+        lv2:index 3 ;
+        lv2:symbol "lv2_events_in" ;
+        lv2:name "Events Input" ;
+        atom:bufferType atom:Sequence ;
+        atom:supports time:Position , patch:Message ;
+        lv2:designation lv2:control ;
+        rsz:minimumSize 2048
+    ] , [
+        a lv2:OutputPort , atom:AtomPort ;
+        lv2:index 4 ;
+        lv2:symbol "lv2_events_out" ;
+        lv2:name "Events Output" ;
+        atom:bufferType atom:Sequence ;
+        atom:supports patch:Message ;
+        lv2:designation lv2:control ;
+        rsz:minimumSize 2048
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:symbol "channel" ;
+        lv2:name "Channel" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "Lead" ; rdf:value 0 ] , [ rdfs:label "Clean" ; rdf:value 1 ] ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_amp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:symbol "gate_on" ;
+        lv2:name "Gate On" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_amp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:symbol "cab" ;
+        lv2:name "Cab IR" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_amp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:symbol "master" ;
+        lv2:name "Master" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_amp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:symbol "lead_gain" ;
+        lv2:name "Lead Gain" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:symbol "lead_low" ;
+        lv2:name "Lead Low" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 11 ;
+        lv2:symbol "lead_mid" ;
+        lv2:name "Lead Mid" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 12 ;
+        lv2:symbol "lead_high" ;
+        lv2:name "Lead High" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 13 ;
+        lv2:symbol "lead_resonance" ;
+        lv2:name "Lead Resonance" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 14 ;
+        lv2:symbol "lead_presence" ;
+        lv2:name "Lead Presence" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 15 ;
+        lv2:symbol "lead_gate" ;
+        lv2:name "Lead Gate" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit units:pc ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 16 ;
+        lv2:symbol "lead_trim" ;
+        lv2:name "Lead Input Trim" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_lead>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 17 ;
+        lv2:symbol "clean_gain" ;
+        lv2:name "Clean Gain" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 18 ;
+        lv2:symbol "clean_low" ;
+        lv2:name "Clean Low" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 19 ;
+        lv2:symbol "clean_mid" ;
+        lv2:name "Clean Mid" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 20 ;
+        lv2:symbol "clean_high" ;
+        lv2:name "Clean High" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 21 ;
+        lv2:symbol "clean_resonance" ;
+        lv2:name "Clean Resonance" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 22 ;
+        lv2:symbol "clean_presence" ;
+        lv2:name "Clean Presence" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 23 ;
+        lv2:symbol "clean_gate" ;
+        lv2:name "Clean Gate" ;
+        lv2:default 50 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit units:pc ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 24 ;
+        lv2:symbol "clean_trim" ;
+        lv2:name "Clean Input Trim" ;
+        lv2:default 0 ;
+        lv2:minimum -24 ;
+        lv2:maximum 24 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_clean>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 25 ;
+        lv2:symbol "boost_on" ;
+        lv2:name "Boost On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_boost>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 26 ;
+        lv2:symbol "boost_drive" ;
+        lv2:name "Boost Drive" ;
+        lv2:default 0 ;
+        lv2:minimum -12 ;
+        lv2:maximum 12 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_boost>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 27 ;
+        lv2:symbol "boost_tone" ;
+        lv2:name "Boost Tone" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_boost>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 28 ;
+        lv2:symbol "boost_level" ;
+        lv2:name "Boost Level" ;
+        lv2:default 9 ;
+        lv2:minimum -12 ;
+        lv2:maximum 18 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_boost>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 29 ;
+        lv2:symbol "comp_on" ;
+        lv2:name "Comp On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 30 ;
+        lv2:symbol "comp_threshold" ;
+        lv2:name "Comp Threshold" ;
+        lv2:default -18 ;
+        lv2:minimum -40 ;
+        lv2:maximum 0 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 31 ;
+        lv2:symbol "comp_ratio" ;
+        lv2:name "Comp Ratio" ;
+        lv2:default 3 ;
+        lv2:minimum 1 ;
+        lv2:maximum 20 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 32 ;
+        lv2:symbol "comp_attack" ;
+        lv2:name "Comp Attack" ;
+        lv2:default 10 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 300 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit units:ms ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 33 ;
+        lv2:symbol "comp_release" ;
+        lv2:name "Comp Release" ;
+        lv2:default 120 ;
+        lv2:minimum 10 ;
+        lv2:maximum 1000 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit units:ms ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 34 ;
+        lv2:symbol "comp_makeup" ;
+        lv2:name "Comp Level" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 24 ;
+        units:unit units:db ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_comp>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 35 ;
+        lv2:symbol "chorus_on" ;
+        lv2:name "Chorus On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_chorus>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 36 ;
+        lv2:symbol "chorus_rate" ;
+        lv2:name "Chorus Rate" ;
+        lv2:default 0.6 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 8 ;
+        lv2:portProperty pprops:logarithmic ;
+        units:unit units:hz ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_chorus>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 37 ;
+        lv2:symbol "chorus_depth" ;
+        lv2:name "Chorus Depth" ;
+        lv2:default 0.25 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_chorus>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 38 ;
+        lv2:symbol "chorus_mix" ;
+        lv2:name "Chorus Mix" ;
+        lv2:default 0.3 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_chorus>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 39 ;
+        lv2:symbol "delay_on" ;
+        lv2:name "Delay On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 40 ;
+        lv2:symbol "delay_time" ;
+        lv2:name "Delay Time" ;
+        lv2:default 375 ;
+        lv2:minimum 1 ;
+        lv2:maximum 2000 ;
+        units:unit units:ms ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 41 ;
+        lv2:symbol "delay_feedback" ;
+        lv2:name "Delay Feedback" ;
+        lv2:default 0.3 ;
+        lv2:minimum 0 ;
+        lv2:maximum 0.9 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 42 ;
+        lv2:symbol "delay_mix" ;
+        lv2:name "Delay Mix" ;
+        lv2:default 0.25 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 43 ;
+        lv2:symbol "delay_sync" ;
+        lv2:name "Delay Sync" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 44 ;
+        lv2:symbol "delay_division" ;
+        lv2:name "Delay Division" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 4 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "1/4" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/8." ; rdf:value 2 ] , [ rdfs:label "1/16" ; rdf:value 3 ] , [ rdfs:label "1/2" ; rdf:value 4 ] ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_delay>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 45 ;
+        lv2:symbol "reverb_on" ;
+        lv2:name "Reverb On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_reverb>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 46 ;
+        lv2:symbol "reverb_level" ;
+        lv2:name "Reverb Level" ;
+        lv2:default 35 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit units:pc ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_reverb>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 47 ;
+        lv2:symbol "reverb_decay" ;
+        lv2:name "Reverb Decay" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_reverb>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 48 ;
+        lv2:symbol "reverb_tone" ;
+        lv2:name "Reverb Tone" ;
+        lv2:default 10 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10 ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_reverb>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 49 ;
+        lv2:symbol "reverb_predelay" ;
+        lv2:name "Reverb Pre-delay" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 100 ;
+        units:unit units:ms ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_reverb>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 50 ;
+        lv2:symbol "stereo" ;
+        lv2:name "Output Mode" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "Mono" ; rdf:value 0 ] , [ rdfs:label "Stereo" ; rdf:value 1 ] ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_output>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 51 ;
+        lv2:symbol "doubler_on" ;
+        lv2:name "Doubler On" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_output>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 52 ;
+        lv2:symbol "doubler_time" ;
+        lv2:name "Doubler Time" ;
+        lv2:default 7 ;
+        lv2:minimum 0 ;
+        lv2:maximum 40 ;
+        units:unit units:ms ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_output>
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 53 ;
+        lv2:symbol "skin" ;
+        lv2:name "Skin" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "Stealth Blackout" ; rdf:value 0 ] , [ rdfs:label "Seigaiha Indigo" ; rdf:value 1 ] , [ rdfs:label "Classic" ; rdf:value 2 ] ;
+        pg:group <urn:mod-cookbook:kurisu#portGroup_setup>
+    ] , [
+        a lv2:OutputPort , lv2:ControlPort ;
+        lv2:index 54 ;
+        lv2:symbol "in_level" ;
+        lv2:name "Input Level" ;
+        lv2:minimum -60 ;
+        lv2:maximum 12 ;
+        units:unit units:db
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 55 ;
+        lv2:symbol "lv2_enabled" ;
+        lv2:name "Enabled" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        lv2:designation lv2:enabled
+    ] .

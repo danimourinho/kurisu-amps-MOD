@@ -1,0 +1,56 @@
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix pset:   <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:mod-cookbook:kurisu>
+    a lv2:Plugin , lv2:SimulatorPlugin ;
+    lv2:binary <kurisu_dsp.so> ;
+    rdfs:seeAlso <kurisu.ttl> , <modgui.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_80s_Chorus_Clean>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "80s Chorus Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Ambient_Clean>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Ambient Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Bluesy>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Bluesy" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Crunch>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Crunch" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Fast_Lead>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Fast Lead" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Glass_Clean>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Glass Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Heavy_Rhythm>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Heavy Rhythm" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<urn:mod-cookbook:kurisu#preset_Soaring_Lead>
+    a pset:Preset ;
+    lv2:appliesTo <urn:mod-cookbook:kurisu> ;
+    rdfs:label "Soaring Lead" ;
+    rdfs:seeAlso <presets.ttl> .

@@ -1,0 +1,3 @@
+# Fetched while the plugin builds: the cab response and the licence, unchanged, from the original's repository.
+../resources/Kurisu-cab.wav https://raw.githubusercontent.com/retr0type/kurisu-amps/e972e4a195313ec1d9421fdec769d78b9bc24716/Resources/IR.wav
+../LICENSE https://raw.githubusercontent.com/retr0type/kurisu-amps/e972e4a195313ec1d9421fdec769d78b9bc24716/LICENSE
